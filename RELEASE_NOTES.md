@@ -1,25 +1,27 @@
-# 0.2.0 ALPHA — Czech Signs Expansion
+# 0.3.0 ALPHA — Custom Sign Editor
 
-Fabric mod pro **Minecraft Java 26.3** s **73 českými dopravními značkami**.
+Editor vlastních dopravních tabulí pro **Minecraft Java 26.3 / Fabric**.
 
-- 18 výstražných, 30 zákazových/přednostních, 11 příkazových a 14 informativních značek.
-- Nové zatáčky, práce na silnici, přejezdy, děti, smyk, zákazy předjíždění a vjezdu
-  nákladních aut, další rychlostní limity, kruhový objezd a směry vlevo.
-- Začátek/konec obce a dálnice, jednosměrka, slepá ulice, autobusová zastávka,
-  čerpací stanice, nemocnice a obytná zóna.
-- Původní grafika v rozlišení 256 px, skutečné obrysy tenkých tabulí, širší obecní
-  cedule, vyšší informativní značky a zadní montážní objímky.
-- Čtyři provedení sloupků: ocelový, pozinkovaný, tmavý hranatý a betonový.
-- Nasazování tabulí na sloupky a více tabulí nad sebou na souvislém sloupku.
-  Automatické pokračování v survivalu spotřebuje odpovídající díl sloupku z inventáře.
-- 16 natočení po 22,5° a montážní klíč (pravé tlačítko, se Shiftem opačný směr).
-- Pět kreativních kategorií, survival recepty a vracení namontovaného sloupku při rozbití.
-- Zachována všechna původní ID z 0.1.0 a jejich světová orientace.
+- Nová vlastní tabule s editorem přímo ve hře; pravý klik prázdnou rukou.
+- Tři řádky vlastního textu a čísla silnice, česká diakritika, více nezávislých
+  směrových šipek na každém řádku a doplňková tabulka.
+- Písmo 6–16 px, čtyři barevné předvolby, nastavitelná šířka 0,75–2,5 bloku
+  a výška 0,5–1,5 bloku. Dlouhé texty se přizpůsobí dostupnému prostoru.
+- Živý náhled a šablony: Olomouc 18 km / Prostějov 9 km / Brno 48 km,
+  obec, místní cíle a doplňková tabulka.
+- Uložení do světa, synchronizace při změně i opětovném připojení v multiplayeru.
+- Ochrana před přepsáním novější verze při souběžné úpravě více hráči.
+- Zachování obsahu v exportu/importu vanilla struktur včetně otočení a zrcadlení.
+- Zachování designu po rozbití a novém položení vlastní tabule v survivalu.
+- Původních 73 značek, čtyři sloupky, montáž a 16 natočení zůstávají dostupné.
 
-**Instalace:** nahraď starý JAR souborem **dejvax-road-signs-0.2.0-alpha.jar**.
+**Výroba:** prázdná tabule + inkoustový váček, beztvarý recept.
+V kreativním inventáři je nová tabule v kategorii **Sloupky a montáž**.
+
+**Instalace:** nahraď starý JAR souborem **dejvax-road-signs-0.3.0-alpha.jar**.
 Vyžaduje Fabric Loader **0.20.1+**, Fabric API **pro 26.3** a Javu **25**.
-Na multiplayeru je potřeba mod na serveru i u všech hráčů.
+Mod je potřeba na serveru i u všech hráčů. Limit textu je 64 znaků na řádek
+a doplňkovou tabulku, 12 znaků pro číslo silnice.
 
-Tabule obce nesou nápis DEJVAX. Značky jsou dekorativní a nevynucují dopravní
-pravidla. Každá namontovaná tabule zabírá jednu blokovou výšku.
+Značky jsou dekorativní a nevynucují dopravní pravidla.
 Kontrolní součet instalačního JARu je v **SHA256SUMS.txt**.

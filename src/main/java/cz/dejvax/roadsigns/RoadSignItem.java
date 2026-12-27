@@ -10,6 +10,16 @@ import net.minecraft.world.level.block.state.BlockState;
 /** Vanilla placement with resource accounting for automatically continued post segments. */
 public final class RoadSignItem extends BlockItem {
     public RoadSignItem(Block block, Properties properties) { super(block, properties); }
+    @Override public void appendHoverText(ItemStack stack,net.minecraft.world.item.Item.TooltipContext context,
+            net.minecraft.world.item.component.TooltipDisplay display,java.util.function.Consumer<Component> output,
+            net.minecraft.world.item.TooltipFlag flag) {
+        super.appendHoverText(stack,context,display,output,flag);
+        var design=stack.get(RoadSigns.SIGN_DESIGN);
+        if(design!=null) {
+            for(var row:design.rows()) if(!row.text().isEmpty()) output.accept(Component.literal(row.text()));
+            if(!design.supplement().isEmpty()) output.accept(Component.literal(design.supplement()));
+        }
+    }
 
     @Override protected boolean placeBlock(BlockPlaceContext context, BlockState state) {
         MountStyle mount=state.getValue(RoadSignBlock.MOUNT);

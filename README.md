@@ -1,17 +1,69 @@
-# Dejvax Road Signs — 0.2.0 ALPHA
+# Dejvax Road Signs — 0.3.0 ALPHA
 
-**Czech Signs Expansion** je Fabric mod s **73 českými dopravními značkami**
+**Custom Sign Editor** přidává vlastní tabule upravované přímo ve hře.
+Fabric mod obsahuje také **73 českých dopravních značek**
 pro **Minecraft Java 26.3**. Obsahuje také prázdnou tabuli, čtyři provedení
 sloupků a montážní klíč. Repozitář i vydání jsou soukromé.
 
 ## Instalace a aktualizace
 
 1. Použij Minecraft Java **26.3**, **Javu 25** a **Fabric Loader 0.20.1+**.
-2. Do složky `mods` vlož **Fabric API pro 26.3** a **dejvax-road-signs-0.2.0-alpha.jar**.
-3. Při aktualizaci nahraď původní JAR verze 0.1.0; ve složce nech jednu verzi modu.
+2. Do složky `mods` vlož **Fabric API pro 26.3** a **dejvax-road-signs-0.3.0-alpha.jar**.
+3. Při aktualizaci nahraď původní JAR; ve složce nech jednu verzi modu.
 4. Spusť Fabric profil. Na multiplayeru musí mít mod i Fabric API server a všichni hráči.
 
-JAR a SHA256SUMS.txt najdeš v [soukromém vydání](https://github.com/dejviiikk/dejvax-road-signs/releases/tag/v0.2.0-alpha).
+JAR a SHA256SUMS.txt najdeš v [soukromém vydání](https://github.com/dejviiikk/dejvax-road-signs/releases/tag/v0.3.0-alpha).
+
+## Editor vlastních značek
+
+Vyrob **Vlastní dopravní tabuli** z prázdné tabule a inkoustového váčku
+(beztvarý recept), nebo ji vezmi v kreativní kategorii **Sloupky a montáž**.
+Tabuli polož samostatně nebo na jeden ze čtyř sloupků. Editor otevřeš
+**pravým tlačítkem s prázdnou rukou**. Montážní klíč nadále slouží k natáčení.
+
+Editor nabízí:
+
+- Tři řádky s vlastními názvy, vzdálenostmi nebo libovolným krátkým textem.
+- Samostatné pole čísla silnice pro každý řádek, například `I/46`, `II/150`, `D1`.
+- Šest nezávislých šipek na řádku: vlevo, přímo, vpravo, šikmo vlevo/vpravo a dolů.
+  Lze zapnout více směrů současně.
+- Doplňkovou tabulku pod hlavní tabulí.
+- Bílou, modrou, zelenou a žlutou předvolbu vzhledu.
+- Velikost písma **6–16 px**; dlouhý text se při vykreslení zmenší, aby nepřetékal.
+- Šířku **12–40 šestnáctin bloku** (0,75–2,5 bloku) a výšku
+  **8–24 šestnáctin bloku** (0,5–1,5 bloku).
+- Samostatnou kartu živého náhledu; při větším rozlišení také náhled vedle textových polí.
+
+Na kartě **Vzhled** tlačítko šablony postupně aplikuje čtyři návrhy:
+směrovou tabuli **Olomouc 18 km / Prostějov 9 km / Brno 48 km**, obec DEJVAX,
+místní cíle a doplňkovou tabulku. Po aplikaci můžeš změnit všechny položky.
+Šablona nahrazuje aktuální rozpracovaný obsah; změny se do světa zapíší až po **Uložit**.
+Tlačítko **Zrušit** nebo Escape rozpracované změny zahodí.
+
+Každý textový řádek a doplňková tabulka mají limit **64 znaků**, číslo silnice
+**12 znaků**. Podporována je česká diakritika. Text je prostý; neprovádí příkazy,
+neobsahuje klikací akce ani barevné formátovací kódy.
+
+## Ukládání, multiplayer a struktury
+
+Obsah je součástí blokové entity a ukládá se se světem. Změny potvrzuje server,
+který zároveň aktualizuje klienty sledující daný chunk. Při opětovném připojení
+hráč obdrží uložený obsah s daty chunku. Rozpracovaný editor svět nemění.
+
+Při souběžné úpravě server odmítne přepsat novější verzi tabule. Editor nabídne
+**Načíst změny**; teprve poté můžeš pokračovat a znovu uložit. Ukládání vyžaduje
+aktivní editor, povolení stavět, dosah do osmi bloků a přístup k danému místu.
+Po delší nečinnosti, odchodu mimo dosah nebo výměně bloku otevři tabuli znovu.
+
+**Vanilla structure block** zachovává text, šipky, vzhled i rozměry tabule,
+protože export obsahuje NBT blokové entity. Rotace a zrcadlení struktur zachovají
+orientaci tabule i namontovaný materiál sloupku. Uvnitř tabule jsou směry šipek
+vztažené k její přední straně; při zrcadlení se nezrcadlí samotné písmo.
+
+Po rozbití v survivalu tabule uchová obsah v komponentě předmětu. Při novém
+položení se obsah obnoví a v tooltipu předmětu uvidíš uložené názvy.
+Kopírování samotného ID bloku bez blokové entity (například pouhé `/setblock`)
+vytvoří novou prázdnou tabuli.
 
 ## Značky a kreativní inventář
 
@@ -26,7 +78,7 @@ Inventář má pět vlastních záložek:
 - **Informativní značky:** 14 druhů včetně obce, dálnice, jednosměrky, slepé ulice,
   zastávky autobusu, čerpací stanice a obytné zóny. Tabule obce nesou nápis DEJVAX.
 - **Sloupky a montáž:** ocelový, pozinkovaný, tmavý hranatý a betonový sloupek,
-  prázdná tabule a montážní klíč.
+  prázdná tabule, vlastní dopravní tabule a montážní klíč.
 
 Úplný seznam stabilních ID je v [katalogu](docs/SIGNS.md).
 Značky jsou dekorativní; rychlostní limity ani zákazy automaticky nevynucují pravidla.
@@ -108,6 +160,10 @@ Volitelná lokální kopie skutečného světa 0.1.0 pod
 celého uloženého světa. Kopíruje se pouze do testovacího adresáře. Bez tohoto
 lokálního vzorku stále vždy běží testy kompatibility uložených NBT stavů.
 Světy, logy a testovací mod se do herního JARu ani Git repozitáře nepřibalují.
+
+Datový formát a síťový životní cyklus vlastních tabulí popisuje
+[EDITOR_DATA.md](docs/EDITOR_DATA.md). Rozsah ověření je v
+[VALIDATION.md](docs/VALIDATION.md).
 
 ## Licence
 

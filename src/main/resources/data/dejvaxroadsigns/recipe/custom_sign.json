@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "dejvaxroadsigns:blank_sign",
+    "minecraft:ink_sac"
+  ],
+  "result": {
+    "id": "dejvaxroadsigns:custom_sign",
+    "count": 1
+  }
+}
