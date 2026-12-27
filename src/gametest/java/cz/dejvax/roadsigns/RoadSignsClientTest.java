@@ -75,7 +75,7 @@ public final class RoadSignsClientTest implements FabricClientGameTest {
                     var tab=BuiltInRegistries.CREATIVE_MODE_TAB.getValue(RoadSigns.id(tabId));
                     if (!tabs.setSelectedTab(tab) || tabs.getSelectedTab()!=tab) throw new AssertionError("Creative tab is unreachable: "+tabId);
                     int expected=switch(tabId) {
-                        case "signs" -> 30; case "warning" -> 18; case "mandatory" -> 11; case "information" -> 14; default -> 6;
+                        case "signs" -> 30; case "warning" -> 18; case "mandatory" -> 11; case "information" -> 14; default -> 7;
                     };
                     if (tab.getDisplayItems().size()!=expected) throw new AssertionError("Incorrect creative category contents: "+tabId);
                 });

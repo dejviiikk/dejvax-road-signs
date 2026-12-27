@@ -12,7 +12,7 @@ legacy={'stop','give_way','priority_road','no_entry','no_vehicles','speed_30','s
         'no_parking','no_stopping','mandatory_straight','mandatory_right','parking','pedestrian_crossing','warning'}
 ids={row[0] for row in catalog}
 assert len(ids)==len(catalog)==73 and legacy<=ids, 'Catalogue count or legacy IDs changed'
-blocks=ids|{'blank_sign','sign_post','galvanized_post','dark_post','concrete_post'}
+blocks=ids|{'blank_sign','sign_post','galvanized_post','dark_post','concrete_post','custom_sign'}
 hashes=[]
 for name in blocks:
     for folder in ['blockstates','items']:

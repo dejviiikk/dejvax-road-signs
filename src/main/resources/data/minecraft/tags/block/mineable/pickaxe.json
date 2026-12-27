@@ -78,6 +78,7 @@
     "dejvaxroadsigns:sign_post",
     "dejvaxroadsigns:galvanized_post",
     "dejvaxroadsigns:dark_post",
-    "dejvaxroadsigns:concrete_post"
+    "dejvaxroadsigns:concrete_post",
+    "dejvaxroadsigns:custom_sign"
   ]
 }

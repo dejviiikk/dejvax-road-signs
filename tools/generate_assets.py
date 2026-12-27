@@ -145,6 +145,20 @@ public final class SignCatalog {
                 f'{MOD}:sign_post','minecraft:iron_nugget' if post=='galvanized_post' else 'minecraft:black_dye'],
                 'result':{'id':f'{MOD}:{post}','count':1}}
         write_json(DATA/f'recipe/{post}.json',recipe)
+    # Editable boards are block entities: only supports are static; the renderer draws all custom content.
+    parts=[{'when':{'mount':'none'},'apply':{'model':f'{MOD}:block/sign_stem'}}]
+    for post,(style,*_) in POSTS.items():
+        parts.append({'when':{'mount':style},'apply':{'model':f'{MOD}:block/{post}'}})
+    write_json(ASSETS/'blockstates/custom_sign.json',{'multipart':parts})
+    write_json(ASSETS/'items/custom_sign.json',{'model':{'type':'minecraft:model','model':f'{MOD}:block/town_begin_item'}})
+    write_json(DATA/'recipe/custom_sign.json',{'type':'minecraft:crafting_shapeless',
+        'ingredients':[f'{MOD}:blank_sign','minecraft:ink_sac'],'result':{'id':f'{MOD}:custom_sign','count':1}})
+    loot('custom_sign',True)
+    custom_loot=json.loads((DATA/'loot_table/blocks/custom_sign.json').read_text(encoding='utf-8'))
+    custom_loot['pools'][0]['entries'][0]['modifier']={'type':'minecraft:copy_components',
+        'source':'block_entity','include':[f'{MOD}:sign_design']}
+    write_json(DATA/'loot_table/blocks/custom_sign.json',custom_loot)
+    Image.new('RGBA',(16,16),'white').save(textures/'editor_white.png')
     write_json(DATA/'recipe/blank_sign.json',{'type':'minecraft:crafting_shaped','pattern':['PPP','III'],
         'key':{'P':'minecraft:paper','I':'minecraft:iron_ingot'},'result':{'id':f'{MOD}:blank_sign','count':4}})
     write_json(DATA/'recipe/sign_wrench.json',{'type':'minecraft:crafting_shaped','pattern':[' I ',' II','S  '],
@@ -155,7 +169,7 @@ public final class SignCatalog {
     (ASSETS/'textures/item').mkdir(parents=True,exist_ok=True); wrench.save(ASSETS/'textures/item/sign_wrench.png')
     write_json(ASSETS/'models/item/sign_wrench.json',{'parent':'minecraft:item/handheld','textures':{'layer0':f'{MOD}:item/sign_wrench'}})
     write_json(ASSETS/'items/sign_wrench.json',{'model':{'type':'minecraft:model','model':f'{MOD}:item/sign_wrench'}})
-    names=[row[0] for row in rows]+list(POSTS)
+    names=[row[0] for row in rows]+list(POSTS)+['custom_sign']
     write_json(RES/'data/minecraft/tags/block/mineable/pickaxe.json',{'replace':False,'values':[f'{MOD}:{n}' for n in names]})
     category_names={'regulatory':('Zákazy a přednost','Restrictions and priority'),'warning':('Výstražné značky','Warning signs'),
         'mandatory':('Příkazové značky','Mandatory signs'),'information':('Informativní značky','Information signs'),
@@ -167,6 +181,29 @@ public final class SignCatalog {
         lang[f'itemGroup.{MOD}']=('Dejvax – Dopravní značky','Dejvax – Road Signs')[index]
         lang[f'item.{MOD}.sign_wrench']=('Montážní klíč','Sign mounting wrench')[index]
         lang[f'message.{MOD}.need_post']=('Pro pokračování sloupku potřebuješ: %s','To continue this post you need: %s')[index]
+        lang[f'block.{MOD}.custom_sign']=('Vlastní dopravní tabule','Custom road sign')[index]
+        editor={
+            'title':('Editor vlastní značky','Custom Sign Editor'),
+            'content':('Obsah','Text'),'appearance':('Vzhled','Style'),'preview':('Náhled','Preview'),
+            'destination':('Cíl / vlastní text','Destination / custom text'),'road':('Silnice','Road'),
+            'rows':('Cíl / text · číslo silnice · více šipek','Destination / text · road number · arrows'),
+            'supplement':('Doplňková tabulka','Supplementary plate'),
+            'save':('Uložit','Save'),'saving':('Ukládání…','Saving…'),'cancel':('Zrušit','Cancel'),
+            'reload':('Načíst změny','Reload changes'),
+            'style':('Vzhled: %s','Style: %s'),'style_white':('Bílá / obec','White / town'),
+            'style_blue':('Modrá / směrová','Blue / directions'),'style_green':('Zelená / dálnice','Green / motorway'),
+            'style_yellow':('Žlutá / objížďka','Yellow / diversion'),
+            'font':('Písmo: %s px (%s–%s)','Font: %s px (%s–%s)'),
+            'width':('Šířka: %s / 16 bloku (%s–%s)','Width: %s / 16 block (%s–%s)'),
+            'height':('Výška: %s / 16 bloku (%s–%s)','Height: %s / 16 block (%s–%s)'),
+            'template':('Použít šablonu: %s','Apply template: %s'),
+            'template_0':('Olomouc / Prostějov / Brno','Olomouc / Prostějov / Brno'),
+            'template_1':('Obec DEJVAX','Town DEJVAX'),'template_2':('Místní cíle','Local destinations'),
+            'template_3':('Doplňková tabulka','Supplementary plate'),
+            'conflict':('Tabuli změnil jiný hráč. Nejdřív načti změny.','Another player changed this sign. Reload changes first.'),
+            'denied':('Uložení zamítnuto. Znovu otevři tabuli v dosahu.','Save denied. Reopen this sign within reach.'),
+            'timeout':('Server nepotvrdil uložení. Ověř tabuli po zavření.','No save confirmation. Check the sign after closing.')}
+        lang.update({f'editor.{MOD}.{key}':values[index] for key,values in editor.items()})
         write_json(ASSETS/f'lang/{locale}.json',lang)
     print(f'Generated {len(CATALOG)} signs + blank board, {len(POSTS)} posts, 16 rotations, mounting loot and categories.')
     print(dict(Counter(row[1] for row in CATALOG)))

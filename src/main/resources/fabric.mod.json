@@ -7,6 +7,9 @@
   "authors": ["dejviiikk"],
   "license": "All Rights Reserved",
   "environment": "*",
-  "entrypoints": {"main": ["cz.dejvax.roadsigns.RoadSigns"]},
+  "entrypoints": {
+    "main": ["cz.dejvax.roadsigns.RoadSigns"],
+    "client": ["cz.dejvax.roadsigns.client.RoadSignsClient"]
+  },
   "depends": {"fabricloader": ">=0.20.1", "minecraft": "26.3", "java": ">=25", "fabric-api": "*"}
 }

@@ -16,7 +16,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public final class RoadSignBlock extends HorizontalDirectionalBlock {
+public class RoadSignBlock extends HorizontalDirectionalBlock {
     public static final IntegerProperty ANGLE = IntegerProperty.create("angle", 0, 3);
     public static final EnumProperty<MountStyle> MOUNT = EnumProperty.create("mount", MountStyle.class);
     private static final java.util.Map<String, VoxelShape[][]> SHAPE_CACHE = new java.util.HashMap<>();

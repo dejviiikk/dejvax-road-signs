@@ -1,35 +1,56 @@
-# Ověření 0.2.0 ALPHA
+# Ověření 0.3.0 ALPHA — Custom Sign Editor
 
-Ověřeno 27. prosince 2026 na Windows, Java 25.0.5, Minecraft Java 26.3,
-Fabric Loader 0.20.1 a Fabric API 0.170.0+26.3.
+Windows, Java 25.0.5, Minecraft Java 26.3, Fabric Loader 0.20.1,
+Fabric API 0.170.0+26.3. Reprodukovatelný vstup: `tools/build.ps1 -VerifyClient`.
 
-## Automatické kontroly
+**Výsledek 27. prosince 2026: BUILD SUCCESSFUL. Všech 11 požadovaných serverových
+testů a celá klientská sada prošly.** Vizuálně zkontrolován náhled i hotová tabule
+ve světě; test prošel také v okně 854 × 480 bez ztráty rozepsaného obsahu.
 
-- `tools/build.ps1 -VerifyClient`: **BUILD SUCCESSFUL**.
-- Serverový běh: **všech 6 požadovaných GameTestů prošlo** (5 testů modu + test prostředí Fabric).
-- Ověřeno 73 značek, všech 16 natočení, zrcadlení a NBT roundtrip.
-- Ověřeny původní uložené stavy všech 17 tabulí ze 0.1.0 ve čtyřech světových
-  směrech a původní ID sloupku i předmětů.
-- Ověřeno načtení receptů a přesné dropy pro samostatné i namontované tabule
-  ve všech čtyřech materiálech, včetně původního ocelového sloupku.
-- Ověřena montáž dvou tabulí, spotřeba tabulí a dílu sloupku při automatickém
-  pokračování; bez dílu v inventáři se další namontovaný segment nevytvoří.
-- Ověřeno otáčení klíčem v obou směrech a zamítnutí použití v adventure režimu.
-- Klientský běh ověřil modely všech stavů a dostupnost všech pěti kreativních
-  kategorií se správnými počty předmětů. Pořídil 11 screenshotů kategorií,
-  montáže, rotací a převedeného starého světa.
-- Klient znovu otevřel lokální kopii skutečného světa vytvořeného v 0.1.0
-  a ověřil původních 17 tabulí na původních pozicích s kompatibilními výchozími
-  vlastnostmi. Log: `DEJVAX: verified 17 original boards in a real 0.1.0 world.`
-- `python tools/validate_assets.py`: 73 odlišných grafik, 78 bloků,
-  694 platných JSON souborů a 5 840 kombinací stavů dopravních značek.
-- Ve finálním klientském logu nebyly chyby modelů, textur ani loot tabulek modu.
+## Serverové GameTesty
 
-## Rozsah
+Suite zahrnuje 11 požadovaných testů: pět testů editoru, pět předchozího obsahu
+a kontrolu prostředí Fabric.
 
-Testy ověřují vlastní mod a přechod ze 0.1.0 na stejném Minecraftu 26.3.
-Integrace s dopravními/vozidlovými mody nebyla součástí tohoto vydání;
-značky mají dekorativní funkci. Zpětný přechod do 0.1.0 neumí nové bloky.
+- Designový codec: tři textové řádky, čísla silnic, diakritika, více šipek,
+  doplňková tabulka, styl, písmo a rozměry. Odmítnutí překročených mezí,
+  neplatných masek šipek a řídicích/formátovacích znaků.
+- Plná metadata blokové entity → uložení a nové načtení.
+- Aktualizační paket blokové entity → klientská kopie se stejným designem.
+- Loot komponenta předmětu → rozbití a obnovení obsahu při novém položení.
+- Skutečný `StructureTemplate.fillFromWorld`, serializace exportu a následný
+  import/placement ve všech čtvrtotáčkách se zrcadlením; zachování designu,
+  směru a materiálu sloupku.
+- Serializace síťového payloadu, dvě souběžné editace, odmítnutí staré revize,
+  explicitní nové uložení po načtení konfliktu a jednorázovost editační relace.
+- Odmítnutí vzdálené editace, neplatného tokenu, přístupu v adventure režimu
+  a pokusu uložit obsah do mezitím vyměněného bloku.
+- Regrese původních 73 značek, 16 rotací, zrcadlení, palet NBT ze 0.1.0,
+  receptů, dropů, spotřeby sloupků a montážního klíče.
 
-GameTest světy, jejich lokální kompatibilitní kopie a logy zůstávají pod
-ignorovaným adresářem `build/`. Do repozitáře ani vydání se nenahrávají.
+## Klient a dedikovaný server
+
+Klientský test editoru otevírá skutečnou obrazovku pravým klikem přes herní
+interakci, vyplní cíle a čísla silnic, používá šablonu a přepínače více šipek,
+zobrazí náhled a odešle uložení běžným síťovým payloadem. Vyčká na serverové
+potvrzení a ověří serverovou i klientskou blokovou entitu.
+
+Test svět zavře a znovu otevře a ověří uchování českých textů. Následuje
+dedikovaný testovací server, nové připojení klienta, uložení přes editor,
+ověření klientských aktualizací a konflikt při souběžné změně. Po odpojení
+a novém připojení ověří úvodní synchronizaci uložených dat chunku.
+
+Předchozí klientský test kontroluje všechny modely a pět kreativních kategorií,
+včetně sedmi předmětů vybavení. Volitelný lokální svět ze 0.1.0 ověřuje
+zachování původních 17 tabulí a jejich orientace.
+
+## Statická kontrola a rozsah
+
+`python tools/validate_assets.py` ověřuje 73 odlišných grafik, 79 bloků,
+698 JSON resource souborů a všechny kombinace původních směrových stavů.
+Instalační JAR neobsahuje testovací třídy, testovací světy ani logy.
+
+Multiplayer byl testován na lokálním dedikovaném serveru s reálným síťovým
+přenosem a opětovným připojením. Konflikty dvou hráčů navíc ověřuje serverový
+GameTest se dvěma oddělenými hráči. Integrace s cizími vozidlovými nebo
+ochrannými mody nebyly součástí tohoto vydání.

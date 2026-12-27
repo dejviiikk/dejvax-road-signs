@@ -5,7 +5,7 @@
   "name": "Dejvax Road Signs Tests",
   "environment": "*",
   "entrypoints": {
-    "fabric-gametest": ["cz.dejvax.roadsigns.RoadSignsGameTests"],
-    "fabric-client-gametest": ["cz.dejvax.roadsigns.RoadSignsClientTest"]
+    "fabric-gametest": ["cz.dejvax.roadsigns.RoadSignsGameTests", "cz.dejvax.roadsigns.CustomSignGameTests"],
+    "fabric-client-gametest": ["cz.dejvax.roadsigns.RoadSignsClientTest", "cz.dejvax.roadsigns.CustomSignClientTest"]
   }
 }
