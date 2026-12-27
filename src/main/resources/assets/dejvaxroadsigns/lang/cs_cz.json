@@ -1,0 +1,21 @@
+{
+  "block.dejvaxroadsigns.stop": "Stůj, dej přednost v jízdě!",
+  "block.dejvaxroadsigns.give_way": "Dej přednost v jízdě!",
+  "block.dejvaxroadsigns.priority_road": "Hlavní pozemní komunikace",
+  "block.dejvaxroadsigns.no_entry": "Zákaz vjezdu",
+  "block.dejvaxroadsigns.no_vehicles": "Zákaz vjezdu všech vozidel",
+  "block.dejvaxroadsigns.speed_30": "Nejvyšší dovolená rychlost 30",
+  "block.dejvaxroadsigns.speed_50": "Nejvyšší dovolená rychlost 50",
+  "block.dejvaxroadsigns.speed_70": "Nejvyšší dovolená rychlost 70",
+  "block.dejvaxroadsigns.speed_90": "Nejvyšší dovolená rychlost 90",
+  "block.dejvaxroadsigns.no_parking": "Zákaz stání",
+  "block.dejvaxroadsigns.no_stopping": "Zákaz zastavení",
+  "block.dejvaxroadsigns.mandatory_straight": "Přikázaný směr jízdy přímo",
+  "block.dejvaxroadsigns.mandatory_right": "Přikázaný směr jízdy vpravo",
+  "block.dejvaxroadsigns.parking": "Parkoviště",
+  "block.dejvaxroadsigns.pedestrian_crossing": "Přechod pro chodce",
+  "block.dejvaxroadsigns.warning": "Jiné nebezpečí",
+  "block.dejvaxroadsigns.blank_sign": "Prázdná tabule značky",
+  "block.dejvaxroadsigns.sign_post": "Sloupek dopravní značky",
+  "itemGroup.dejvaxroadsigns": "Dejvax – Dopravní značky"
+}

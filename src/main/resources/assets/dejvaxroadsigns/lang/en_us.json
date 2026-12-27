@@ -1,0 +1,21 @@
+{
+  "block.dejvaxroadsigns.stop": "Stop",
+  "block.dejvaxroadsigns.give_way": "Give way",
+  "block.dejvaxroadsigns.priority_road": "Priority road",
+  "block.dejvaxroadsigns.no_entry": "No entry",
+  "block.dejvaxroadsigns.no_vehicles": "No vehicles",
+  "block.dejvaxroadsigns.speed_30": "Speed limit 30",
+  "block.dejvaxroadsigns.speed_50": "Speed limit 50",
+  "block.dejvaxroadsigns.speed_70": "Speed limit 70",
+  "block.dejvaxroadsigns.speed_90": "Speed limit 90",
+  "block.dejvaxroadsigns.no_parking": "No parking",
+  "block.dejvaxroadsigns.no_stopping": "No stopping",
+  "block.dejvaxroadsigns.mandatory_straight": "Ahead only",
+  "block.dejvaxroadsigns.mandatory_right": "Turn right",
+  "block.dejvaxroadsigns.parking": "Parking",
+  "block.dejvaxroadsigns.pedestrian_crossing": "Pedestrian crossing",
+  "block.dejvaxroadsigns.warning": "Other danger",
+  "block.dejvaxroadsigns.blank_sign": "Blank sign board",
+  "block.dejvaxroadsigns.sign_post": "Road sign post",
+  "itemGroup.dejvaxroadsigns": "Dejvax – Road Signs"
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "dejvaxroadsigns",
+  "version": "${version}",
+  "name": "Dejvax Road Signs",
+  "description": "České dopravní značky pro tvoje Minecraft silnice.",
+  "authors": ["dejviiikk"],
+  "license": "All Rights Reserved",
+  "environment": "*",
+  "entrypoints": {"main": ["cz.dejvax.roadsigns.RoadSigns"]},
+  "depends": {"fabricloader": ">=0.20.1", "minecraft": "26.3", "java": ">=25", "fabric-api": "*"}
+}

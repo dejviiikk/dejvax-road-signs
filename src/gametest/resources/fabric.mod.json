@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "dejvaxroadsigns-test",
+  "version": "1.0.0",
+  "name": "Dejvax Road Signs Tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": ["cz.dejvax.roadsigns.RoadSignsGameTests"],
+    "fabric-client-gametest": ["cz.dejvax.roadsigns.RoadSignsClientTest"]
+  }
+}

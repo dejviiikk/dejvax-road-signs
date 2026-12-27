@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    "dejvaxroadsigns:stop",
+    "dejvaxroadsigns:give_way",
+    "dejvaxroadsigns:priority_road",
+    "dejvaxroadsigns:no_entry",
+    "dejvaxroadsigns:no_vehicles",
+    "dejvaxroadsigns:speed_30",
+    "dejvaxroadsigns:speed_50",
+    "dejvaxroadsigns:speed_70",
+    "dejvaxroadsigns:speed_90",
+    "dejvaxroadsigns:no_parking",
+    "dejvaxroadsigns:no_stopping",
+    "dejvaxroadsigns:mandatory_straight",
+    "dejvaxroadsigns:mandatory_right",
+    "dejvaxroadsigns:parking",
+    "dejvaxroadsigns:pedestrian_crossing",
+    "dejvaxroadsigns:warning",
+    "dejvaxroadsigns:blank_sign",
+    "dejvaxroadsigns:sign_post"
+  ]
+}

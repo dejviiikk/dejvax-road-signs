@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "dejvaxroadsigns:block/no_parking",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "dejvaxroadsigns:block/no_parking",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "dejvaxroadsigns:block/no_parking",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "dejvaxroadsigns:block/no_parking",
+      "y": 270
+    }
+  }
+}
