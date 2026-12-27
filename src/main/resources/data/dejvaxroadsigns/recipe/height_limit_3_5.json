@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "dejvaxroadsigns:blank_sign",
+  "result": {
+    "id": "dejvaxroadsigns:height_limit_3_5",
+    "count": 1
+  }
+}

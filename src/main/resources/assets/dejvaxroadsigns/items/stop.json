@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "dejvaxroadsigns:block/stop"
+    "model": "dejvaxroadsigns:block/stop_item"
   }
 }

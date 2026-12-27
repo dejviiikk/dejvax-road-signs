@@ -1,0 +1,204 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "angle": "0"
+      },
+      "apply": {
+        "model": "dejvaxroadsigns:block/end_no_overtaking",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "angle": "1"
+      },
+      "apply": {
+        "model": "dejvaxroadsigns:block/end_no_overtaking_a1",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "angle": "2"
+      },
+      "apply": {
+        "model": "dejvaxroadsigns:block/end_no_overtaking_a2",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "angle": "3"
+      },
+      "apply": {
+        "model": "dejvaxroadsigns:block/end_no_overtaking_a3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "angle": "0"
+      },
+      "apply": {
+        "model": "dejvaxroadsigns:block/end_no_overtaking",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "angle": "1"
+      },
+      "apply": {
+        "model": "dejvaxroadsigns:block/end_no_overtaking_a1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "angle": "2"
+      },
+      "apply": {
+        "model": "dejvaxroadsigns:block/end_no_overtaking_a2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "angle": "3"
+      },
+      "apply": {
+        "model": "dejvaxroadsigns:block/end_no_overtaking_a3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "angle": "0"
+      },
+      "apply": {
+        "model": "dejvaxroadsigns:block/end_no_overtaking",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "angle": "1"
+      },
+      "apply": {
+        "model": "dejvaxroadsigns:block/end_no_overtaking_a1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "angle": "2"
+      },
+      "apply": {
+        "model": "dejvaxroadsigns:block/end_no_overtaking_a2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "angle": "3"
+      },
+      "apply": {
+        "model": "dejvaxroadsigns:block/end_no_overtaking_a3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "angle": "0"
+      },
+      "apply": {
+        "model": "dejvaxroadsigns:block/end_no_overtaking",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "angle": "1"
+      },
+      "apply": {
+        "model": "dejvaxroadsigns:block/end_no_overtaking_a1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "angle": "2"
+      },
+      "apply": {
+        "model": "dejvaxroadsigns:block/end_no_overtaking_a2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "angle": "3"
+      },
+      "apply": {
+        "model": "dejvaxroadsigns:block/end_no_overtaking_a3",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "mount": "none"
+      },
+      "apply": {
+        "model": "dejvaxroadsigns:block/sign_stem"
+      }
+    },
+    {
+      "when": {
+        "mount": "steel"
+      },
+      "apply": {
+        "model": "dejvaxroadsigns:block/sign_post"
+      }
+    },
+    {
+      "when": {
+        "mount": "galvanized"
+      },
+      "apply": {
+        "model": "dejvaxroadsigns:block/galvanized_post"
+      }
+    },
+    {
+      "when": {
+        "mount": "dark"
+      },
+      "apply": {
+        "model": "dejvaxroadsigns:block/dark_post"
+      }
+    },
+    {
+      "when": {
+        "mount": "concrete"
+      },
+      "apply": {
+        "model": "dejvaxroadsigns:block/concrete_post"
+      }
+    }
+  ]
+}

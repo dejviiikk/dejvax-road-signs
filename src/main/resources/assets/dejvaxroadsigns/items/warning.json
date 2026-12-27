@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "dejvaxroadsigns:block/warning"
+    "model": "dejvaxroadsigns:block/warning_item"
   }
 }

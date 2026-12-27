@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "dejvaxroadsigns:block/speed_90"
+    "model": "dejvaxroadsigns:block/speed_90_item"
   }
 }

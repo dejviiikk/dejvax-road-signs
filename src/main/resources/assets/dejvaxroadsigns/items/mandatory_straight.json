@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "dejvaxroadsigns:block/mandatory_straight"
+    "model": "dejvaxroadsigns:block/mandatory_straight_item"
   }
 }
