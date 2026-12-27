@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "dejvaxroadsigns:block/pedestrian_crossing"
+    "model": "dejvaxroadsigns:block/pedestrian_crossing_item"
   }
 }

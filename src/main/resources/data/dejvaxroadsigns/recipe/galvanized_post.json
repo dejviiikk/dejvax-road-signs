@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "dejvaxroadsigns:sign_post",
+    "minecraft:iron_nugget"
+  ],
+  "result": {
+    "id": "dejvaxroadsigns:galvanized_post",
+    "count": 1
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "dejvaxroadsigns:blank_sign",
+  "result": {
+    "id": "dejvaxroadsigns:narrow_road",
+    "count": 1
+  }
+}

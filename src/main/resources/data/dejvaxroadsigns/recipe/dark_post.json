@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "dejvaxroadsigns:sign_post",
+    "minecraft:black_dye"
+  ],
+  "result": {
+    "id": "dejvaxroadsigns:dark_post",
+    "count": 1
+  }
+}

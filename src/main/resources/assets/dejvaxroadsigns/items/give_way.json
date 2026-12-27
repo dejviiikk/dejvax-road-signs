@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "dejvaxroadsigns:block/give_way"
+    "model": "dejvaxroadsigns:block/give_way_item"
   }
 }

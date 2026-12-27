@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "dejvaxroadsigns:block/priority_road"
+    "model": "dejvaxroadsigns:block/priority_road_item"
   }
 }

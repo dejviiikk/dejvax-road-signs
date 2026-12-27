@@ -12,6 +12,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -21,35 +23,63 @@ public final class RoadSigns implements ModInitializer {
     public static final String MOD_ID = "dejvaxroadsigns";
     public static final List<Block> SIGNS = new ArrayList<>();
     public static Block POST;
+    public static Item WRENCH;
+    public static final List<Block> POSTS = new ArrayList<>();
+    public static final Map<String, Block> BY_ID = new LinkedHashMap<>();
     public static Identifier id(String path) {
         return Identifier.fromNamespaceAndPath(MOD_ID, path);
     }
     @Override public void onInitialize() {
-        POST = register("sign_post", true);
-        for (String name : List.of("stop", "give_way", "priority_road", "no_entry",
-                "no_vehicles", "speed_30", "speed_50", "speed_70", "speed_90",
-                "no_parking", "no_stopping", "mandatory_straight", "mandatory_right",
-                "parking", "pedestrian_crossing", "warning", "blank_sign")) {
-            SIGNS.add(register(name, false));
+        POST = registerPost("sign_post", MountStyle.STEEL);
+        registerPost("galvanized_post", MountStyle.GALVANIZED);
+        registerPost("dark_post", MountStyle.DARK);
+        registerPost("concrete_post", MountStyle.CONCRETE);
+        for (var entry : SignCatalog.ENTRIES) {
+            SIGNS.add(register(entry.id(), entry.width(), entry.height(), null));
         }
-        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, id("signs"),
+        register("blank_sign", 12, 12, null);
+        WRENCH = Registry.register(BuiltInRegistries.ITEM, id("sign_wrench"),
+                new SignWrenchItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id("sign_wrench"))).stacksTo(1)));
+        for (String category : List.of("regulatory", "warning", "mandatory", "information", "equipment")) {
+            String tabId = category.equals("regulatory") ? "signs" : category;
+            Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, id(tabId),
                 FabricCreativeModeTab.builder()
-                        .title(Component.translatable("itemGroup.dejvaxroadsigns"))
-                        .icon(() -> SIGNS.getFirst().asItem().getDefaultInstance())
+                        .title(Component.translatable("itemGroup.dejvaxroadsigns." + category))
+                        .icon(() -> BY_ID.get(switch (category) {
+                            case "warning" -> "roadworks";
+                            case "mandatory" -> "roundabout";
+                            case "information" -> "bus_stop";
+                            case "equipment" -> "sign_post";
+                            default -> "stop";
+                        }).asItem().getDefaultInstance())
                         .displayItems((parameters, output) -> {
-                            output.accept(POST);
-                            SIGNS.forEach(output::accept);
+                            if (category.equals("equipment")) {
+                                POSTS.forEach(output::accept);
+                                output.accept(BY_ID.get("blank_sign"));
+                                output.accept(WRENCH);
+                            } else {
+                                SignCatalog.ENTRIES.stream().filter(entry -> entry.category().equals(category))
+                                        .forEach(entry -> output.accept(BY_ID.get(entry.id())));
+                            }
                         }).build());
+        }
     }
-    private static Block register(String name, boolean post) {
+    private static Block registerPost(String name, MountStyle style) {
+        Block block = register(name, 0, 0, style);
+        POSTS.add(block);
+        return block;
+    }
+    private static Block register(String name, double width, double height, MountStyle style) {
         var key = ResourceKey.create(Registries.BLOCK, id(name));
         var properties = BlockBehaviour.Properties.of().setId(key)
                 .mapColor(MapColor.METAL).strength(1.0f).sound(SoundType.METAL).noOcclusion();
-        Block block = post ? new SignPostBlock(properties) : new RoadSignBlock(properties);
+        Block block = style != null ? new SignPostBlock(properties, style) : new RoadSignBlock(properties, width, height);
         Registry.register(BuiltInRegistries.BLOCK, key, block);
         var itemKey = ResourceKey.create(Registries.ITEM, id(name));
-        Registry.register(BuiltInRegistries.ITEM, itemKey,
-                new BlockItem(block, new Item.Properties().setId(itemKey).useBlockDescriptionPrefix()));
+        var itemProperties = new Item.Properties().setId(itemKey).useBlockDescriptionPrefix();
+        Registry.register(BuiltInRegistries.ITEM, itemKey, style != null ? new BlockItem(block, itemProperties)
+                : new RoadSignItem(block, itemProperties));
+        BY_ID.put(name, block);
         return block;
     }
 }
